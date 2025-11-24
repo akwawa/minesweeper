@@ -1,0 +1,102 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #e9eef3;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+#controls {
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  background: #4a90e2;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #3c7ac2;
+}
+
+#board {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  background: #c0c7ce;
+  border: 3px solid #9aa0a6;
+  border-radius: 8px;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(180deg, #f0f0f0, #d9d9d9);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-size: 20px;
+  font-weight: bold;
+  transition: transform 0.1s ease, background 0.2s;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+}
+
+.revealed {
+  background: #ececec;
+  cursor: default;
+}
+
+.mine {
+  background: #e74c3c !important;
+  color: white;
+}
+
+.flag {
+  background: #f4d03f !important;
+  color: #c0392b;
+}
+
+/* Couleurs des nombres */
+.num1 {
+  color: #1976d2;
+}
+.num2 {
+  color: #388e3c;
+}
+.num3 {
+  color: #d32f2f;
+}
+.num4 {
+  color: #7b1fa2;
+}
+.num5 {
+  color: #e65100;
+}
+.num6 {
+  color: #0097a7;
+}
+.num7 {
+  color: #616161;
+}
+.num8 {
+  color: #000000;
+}
