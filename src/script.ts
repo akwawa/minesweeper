@@ -1,184 +1,121 @@
-class Minesweeper {
-    grid: {
-        mine: boolean;
-        revealed: boolean;
-        flagged: boolean;
-        adjacent: number;
-        el: HTMLElement;
-    }[][] = [];
+import { MinesweeperGame } from "./game";
 
-    rows = 10;
-    cols = 10;
-    mines = 15;
-
-    revealedCount = 0;
-
+class MinesweeperUI {
+    game: MinesweeperGame;
     boardEl = document.getElementById("board")!;
-    gameOver = false;
     restartBtn = document.getElementById("restart")!;
+    cells: HTMLElement[][] = [];
 
     constructor() {
+        this.game = new MinesweeperGame(10, 10, 15);
         this.restartBtn.onclick = () => this.restart();
-        this.restart();
+        this.initUI();
     }
 
     restart() {
-        this.gameOver = false;
-        this.restartBtn.style.display = "none"; // Hide restart button
-        this.boardEl.innerHTML = "";
-        this.boardEl.style.gridTemplateColumns = `repeat(${this.cols}, 40px)`;
-        this.revealedCount = 0;
-        this.init();
+        this.game = new MinesweeperGame(10, 10, 15);
+        this.restartBtn.style.display = "none";
+        this.initUI();
     }
 
-    init() {
-        // créer grille
-        this.grid = Array.from({ length: this.rows }, () =>
-            Array.from({ length: this.cols }, () => ({
-                mine: false,
-                revealed: false,
-                flagged: false,
-                adjacent: 0,
-                el: document.createElement("div")
-            }))
-        );
+    initUI() {
+        this.boardEl.innerHTML = "";
+        this.boardEl.style.gridTemplateColumns = `repeat(${this.game.cols}, 40px)`;
+        this.cells = [];
 
-        // placer cellules dans DOM
-        for (let r = 0; r < this.rows; r++) {
-            for (let c = 0; c < this.cols; c++) {
-                const cell = this.grid[r][c];
-                cell.el.className = "cell";
+        for (let r = 0; r < this.game.rows; r++) {
+            const rowCells: HTMLElement[] = [];
+            for (let c = 0; c < this.game.cols; c++) {
+                const el = document.createElement("div");
+                el.className = "cell";
+                el.setAttribute("role", "button");
+                el.setAttribute("tabindex", "0");
+                el.setAttribute("aria-label", `Cellule ${r}, ${c}`);
 
-                cell.el.onclick = () => this.onLeftClick(r, c);
-                cell.el.oncontextmenu = (e) => {
+                el.onclick = () => this.onLeftClick(r, c);
+                el.onkeydown = (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        this.onLeftClick(r, c);
+                    }
+                };
+                el.oncontextmenu = (e) => {
                     e.preventDefault();
-                    this.toggleFlag(r, c);
+                    this.onRightClick(r, c);
                 };
 
-                this.boardEl.appendChild(cell.el);
+                this.boardEl.appendChild(el);
+                rowCells.push(el);
             }
-        }
-
-        this.placeMines();
-        this.computeAdjacencies();
-    }
-
-    placeMines() {
-        let count = 0;
-        while (count < this.mines) {
-            const r = Math.floor(Math.random() * this.rows);
-            const c = Math.floor(Math.random() * this.cols);
-            if (!this.grid[r][c].mine) {
-                this.grid[r][c].mine = true;
-                count++;
-            }
-        }
-    }
-
-    computeAdjacencies() {
-        const dirs = [
-            [-1, -1], [-1, 0], [-1, 1],
-            [0, -1], [0, 1],
-            [1, -1], [1, 0], [1, 1],
-        ];
-
-        for (let r = 0; r < this.rows; r++) {
-            for (let c = 0; c < this.cols; c++) {
-                if (this.grid[r][c].mine) continue;
-
-                let count = 0;
-                for (const [dr, dc] of dirs) {
-                    const nr = r + dr, nc = c + dc;
-                    if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
-                        if (this.grid[nr][nc].mine) count++;
-                    }
-                }
-                this.grid[r][c].adjacent = count;
-            }
+            this.cells.push(rowCells);
         }
     }
 
     onLeftClick(r: number, c: number) {
-        if (this.gameOver) return; // Prevent clicks if game over
-        const cell = this.grid[r][c];
-        if (cell.flagged || cell.revealed) return;
+        const result = this.game.reveal(r, c);
 
-        cell.revealed = true;
-        this.revealedCount++;
-
-        cell.el.classList.add("revealed");
-
-        if (cell.mine) {
-            cell.el.textContent = "💣";
-            cell.el.classList.add("mine");
-            this.revealAll();
-            this.gameOver = true; // Set game over
-            this.restartBtn.style.display = "block"; // Show restart button
-            setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
-            return;
+        // Update revealed cells
+        for (const change of result.changes) {
+            this.updateCell(change.r, change.c);
         }
 
-        if (cell.adjacent > 0) {
-            cell.el.textContent = String(cell.adjacent);
-            cell.el.classList.add(`num${cell.adjacent}`);
+        // Handle Game Over (Win or Loss)
+        if (this.game.gameOver) {
+            this.revealAll();
+            this.restartBtn.style.display = "block";
+            if (result.hitMine) {
+                setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
+            } else if (this.game.won) {
+                setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
+            }
+        }
+    }
+
+    onRightClick(r: number, c: number) {
+        if (this.game.toggleFlag(r, c)) {
+            this.updateCell(r, c);
+        }
+    }
+
+    updateCell(r: number, c: number) {
+        const cellData = this.game.grid[r][c];
+        const el = this.cells[r][c];
+
+        if (cellData.revealed) {
+            el.classList.add("revealed");
+            if (cellData.mine) {
+                el.textContent = "💣";
+                el.classList.add("mine");
+            } else if (cellData.adjacent > 0) {
+                el.textContent = String(cellData.adjacent);
+                el.classList.add(`num${cellData.adjacent}`);
+            } else {
+                el.textContent = "";
+            }
+        } else if (cellData.flagged) {
+            el.classList.toggle("flag", true);
+            el.textContent = "🚩";
         } else {
-            this.floodFill(r, c);
-        }
-
-        this.checkWin();
-    }
-
-    floodFill(r: number, c: number) {
-        const dirs = [
-            [-1, -1], [-1, 0], [-1, 1],
-            [0, -1], [0, 1],
-            [1, -1], [1, 0], [1, 1],
-        ];
-
-        for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc;
-            if (nr < 0 || nr >= this.rows || nc < 0 || nc >= this.cols) continue;
-
-            const cell = this.grid[nr][nc];
-            if (!cell.revealed && !cell.mine) this.onLeftClick(nr, nc);
-        }
-    }
-
-    toggleFlag(r: number, c: number) {
-        if (this.gameOver) return; // Prevent flags if game over
-        const cell = this.grid[r][c];
-        if (cell.revealed) return;
-
-        cell.flagged = !cell.flagged;
-        cell.el.classList.toggle("flag");
-        cell.el.textContent = cell.flagged ? "🚩" : "";
-    }
-
-    checkWin() {
-        const totalToReveal = this.rows * this.cols - this.mines;
-
-        if (this.revealedCount === totalToReveal) {
-            this.revealAll();
-            this.gameOver = true; // Set game over on win too
-            this.restartBtn.style.display = "block"; // Show restart button
-            setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
+            el.classList.remove("flag");
+            el.textContent = "";
         }
     }
 
     revealAll() {
-        for (const row of this.grid)
-            for (const cell of row)
-                if (cell.mine) {
-                    cell.el.textContent = "💣";
-                    cell.el.classList.add("mine");
+        for (let r = 0; r < this.game.rows; r++) {
+            for (let c = 0; c < this.game.cols; c++) {
+                const cellData = this.game.grid[r][c];
+                if (cellData.mine) {
+                    const el = this.cells[r][c];
+                    el.textContent = "💣";
+                    el.classList.add("mine");
+                    if (!cellData.revealed) {
+                        el.classList.add("revealed");
+                    }
                 }
+            }
+        }
     }
 }
 
-// @ts-ignore
-if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
-    // @ts-ignore
-    module.exports = Minesweeper;
-} else {
-    new Minesweeper();
-}
+new MinesweeperUI();
