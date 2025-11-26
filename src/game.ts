@@ -10,10 +10,12 @@ export class MinesweeperGame {
     rows: number;
     cols: number;
     mines: number;
+    flagCount = 0;
+    startTime: number | null = null;
+    endTime: number | null = null;
     revealedCount = 0;
     gameOver = false;
     won = false;
-    flagCount = 0;
 
     constructor(rows: number, cols: number, mines: number) {
         this.rows = rows;
@@ -27,6 +29,8 @@ export class MinesweeperGame {
         this.won = false;
         this.revealedCount = 0;
         this.flagCount = 0;
+        this.startTime = null;
+        this.endTime = null;
 
         // Create grid
         this.grid = Array.from({ length: this.rows }, () =>
@@ -82,6 +86,11 @@ export class MinesweeperGame {
             return { hitMine: false, changes: [] };
         }
 
+        // Start timer on first reveal
+        if (this.startTime === null) {
+            this.startTime = Date.now();
+        }
+
         const cell = this.grid[r][c];
         cell.revealed = true;
         this.revealedCount++;
@@ -89,6 +98,7 @@ export class MinesweeperGame {
 
         if (cell.mine) {
             this.gameOver = true;
+            this.endTime = Date.now();
             return { hitMine: true, changes };
         }
 
@@ -146,11 +156,18 @@ export class MinesweeperGame {
         return this.mines - this.flagCount;
     }
 
+    getElapsedTime(): number {
+        if (!this.startTime) return 0;
+        const end = this.endTime || Date.now();
+        return Math.floor((end - this.startTime) / 1000);
+    }
+
     private checkWin() {
         const totalToReveal = this.rows * this.cols - this.mines;
         if (this.revealedCount === totalToReveal) {
             this.gameOver = true;
             this.won = true;
+            this.endTime = Date.now();
         }
     }
 }

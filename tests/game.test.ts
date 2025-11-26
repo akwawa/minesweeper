@@ -72,6 +72,42 @@ describe("MinesweeperGame", () => {
         expect(game.grid[r][c].revealed).toBe(false);
     });
 
+    test("should start timer on first reveal", () => {
+        jest.useFakeTimers();
+        const now = Date.now();
+        jest.setSystemTime(now);
+
+        game.reveal(0, 0);
+        expect(game.startTime).toBe(now);
+        expect(game.getElapsedTime()).toBe(0);
+
+        jest.advanceTimersByTime(5000);
+        expect(game.getElapsedTime()).toBe(5);
+
+        jest.useRealTimers();
+    });
+
+    test("should stop timer on game over", () => {
+        jest.useFakeTimers();
+        const now = Date.now();
+        jest.setSystemTime(now);
+
+        // Reveal a mine
+        let r = 0, c = 0;
+        while (!game.grid[r][c].mine) {
+            c++;
+            if (c >= 10) { c = 0; r++; }
+        }
+
+        game.reveal(r, c);
+        expect(game.endTime).toBe(now);
+
+        jest.advanceTimersByTime(5000);
+        expect(game.getElapsedTime()).toBe(0); // Should not increase
+
+        jest.useRealTimers();
+    });
+
     test("should win game when all safe cells are revealed", () => {
         // Reveal all non-mine cells
         for (let r = 0; r < 10; r++) {

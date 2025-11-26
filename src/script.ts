@@ -8,11 +8,16 @@ class MinesweeperUI {
 
     difficultySelect = document.getElementById("difficulty") as HTMLSelectElement;
     mineCountEl = document.getElementById("mine-count")!;
+    timerEl = document.getElementById("timer")!;
+    timerInterval: number | null = null;
 
     constructor() {
         this.difficultySelect.onchange = () => this.restart();
         this.restartBtn.onclick = () => this.restart();
         this.restart();
+
+        // Start UI timer loop
+        setInterval(() => this.updateTimer(), 1000);
     }
 
     restart() {
@@ -28,6 +33,7 @@ class MinesweeperUI {
         this.game = new MinesweeperGame(rows, cols, mines);
         this.restartBtn.style.display = "none";
         this.initUI();
+        this.updateTimer();
     }
 
     initUI() {
@@ -72,6 +78,8 @@ class MinesweeperUI {
             this.updateCell(change.r, change.c);
         }
 
+        this.updateTimer(); // Update immediately on click
+
         // Handle Game Over (Win or Loss)
         if (this.game.gameOver) {
             this.revealAll();
@@ -93,6 +101,11 @@ class MinesweeperUI {
 
     updateMineCount() {
         this.mineCountEl.textContent = `💣 ${this.game.getRemainingMines()}`;
+    }
+
+    updateTimer() {
+        const elapsed = this.game.getElapsedTime();
+        this.timerEl.textContent = `⏱️ ${String(elapsed).padStart(3, '0')}`;
     }
 
     updateCell(r: number, c: number) {
