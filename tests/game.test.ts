@@ -14,6 +14,25 @@ describe("MinesweeperGame", () => {
         expect(game.grid.length).toBe(10);
         expect(game.grid[0].length).toBe(10);
 
+        // Mines are not placed yet
+        let mineCount = 0;
+        for (let r = 0; r < 10; r++) {
+            for (let c = 0; c < 10; c++) {
+                if (game.grid[r][c].mine) mineCount++;
+            }
+        }
+        expect(mineCount).toBe(0);
+    });
+
+    test("should reveal a cell", () => {
+        const r = 0, c = 0;
+        const result = game.reveal(r, c);
+
+        expect(result.hitMine).toBe(false);
+        expect(game.grid[r][c].revealed).toBe(true);
+        expect(game.revealedCount).toBeGreaterThan(0);
+
+        // Mines should be placed now
         let mineCount = 0;
         for (let r = 0; r < 10; r++) {
             for (let c = 0; c < 10; c++) {
@@ -23,21 +42,10 @@ describe("MinesweeperGame", () => {
         expect(mineCount).toBe(10);
     });
 
-    test("should reveal a cell", () => {
-        // Find a non-mine cell
-        let r = 0, c = 0;
-        while (game.grid[r][c].mine) {
-            c++;
-            if (c >= 10) { c = 0; r++; }
-        }
-
-        const result = game.reveal(r, c);
-        expect(result.hitMine).toBe(false);
-        expect(game.grid[r][c].revealed).toBe(true);
-        expect(game.revealedCount).toBeGreaterThan(0);
-    });
-
     test("should lose game when revealing a mine", () => {
+        // First reveal to place mines (safe)
+        game.reveal(0, 0);
+
         // Find a mine cell
         let r = 0, c = 0;
         while (!game.grid[r][c].mine) {
@@ -92,7 +100,10 @@ describe("MinesweeperGame", () => {
         const now = Date.now();
         jest.setSystemTime(now);
 
-        // Reveal a mine
+        // First reveal to place mines (safe)
+        game.reveal(0, 0);
+
+        // Reveal a mine (need to find one now that they are placed)
         let r = 0, c = 0;
         while (!game.grid[r][c].mine) {
             c++;
@@ -106,6 +117,18 @@ describe("MinesweeperGame", () => {
         expect(game.getElapsedTime()).toBe(0); // Should not increase
 
         jest.useRealTimers();
+    });
+
+    test("first click should never be a mine", () => {
+        // Run multiple times to ensure probability
+        for (let i = 0; i < 20; i++) {
+            const g = new MinesweeperGame(10, 10, 50); // High density
+            const r = Math.floor(Math.random() * 10);
+            const c = Math.floor(Math.random() * 10);
+
+            g.reveal(r, c);
+            expect(g.grid[r][c].mine).toBe(false);
+        }
     });
 
     test("should win game when all safe cells are revealed", () => {

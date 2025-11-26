@@ -16,6 +16,7 @@ export class MinesweeperGame {
     revealedCount = 0;
     gameOver = false;
     won = false;
+    minesPlaced = false;
 
     constructor(rows: number, cols: number, mines: number) {
         this.rows = rows;
@@ -31,6 +32,7 @@ export class MinesweeperGame {
         this.flagCount = 0;
         this.startTime = null;
         this.endTime = null;
+        this.minesPlaced = false;
 
         // Create grid
         this.grid = Array.from({ length: this.rows }, () =>
@@ -41,16 +43,17 @@ export class MinesweeperGame {
                 adjacent: 0
             }))
         );
-
-        this.placeMines();
-        this.computeAdjacencies();
     }
 
-    private placeMines() {
+    private placeMines(excludeR: number, excludeC: number) {
         let count = 0;
         while (count < this.mines) {
             const r = Math.floor(Math.random() * this.rows);
             const c = Math.floor(Math.random() * this.cols);
+
+            // Don't place mine at exclusion coordinates
+            if (r === excludeR && c === excludeC) continue;
+
             if (!this.grid[r][c].mine) {
                 this.grid[r][c].mine = true;
                 count++;
@@ -89,6 +92,13 @@ export class MinesweeperGame {
         // Start timer on first reveal
         if (this.startTime === null) {
             this.startTime = Date.now();
+        }
+
+        // Place mines on first click
+        if (!this.minesPlaced) {
+            this.placeMines(r, c);
+            this.computeAdjacencies();
+            this.minesPlaced = true;
         }
 
         const cell = this.grid[r][c];
