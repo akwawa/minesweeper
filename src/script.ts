@@ -1,24 +1,37 @@
 import { MinesweeperGame } from "./game";
 
 class MinesweeperUI {
-    game: MinesweeperGame;
+    game!: MinesweeperGame;
     boardEl = document.getElementById("board")!;
     restartBtn = document.getElementById("restart")!;
     cells: HTMLElement[][] = [];
 
+    difficultySelect = document.getElementById("difficulty") as HTMLSelectElement;
+    mineCountEl = document.getElementById("mine-count")!;
+
     constructor() {
-        this.game = new MinesweeperGame(10, 10, 15);
+        this.difficultySelect.onchange = () => this.restart();
         this.restartBtn.onclick = () => this.restart();
-        this.initUI();
+        this.restart();
     }
 
     restart() {
-        this.game = new MinesweeperGame(10, 10, 15);
+        const difficulty = this.difficultySelect.value;
+        let rows = 9, cols = 9, mines = 10;
+
+        if (difficulty === "intermediate") {
+            rows = 16; cols = 16; mines = 40;
+        } else if (difficulty === "expert") {
+            rows = 16; cols = 30; mines = 99;
+        }
+
+        this.game = new MinesweeperGame(rows, cols, mines);
         this.restartBtn.style.display = "none";
         this.initUI();
     }
 
     initUI() {
+        this.updateMineCount();
         this.boardEl.innerHTML = "";
         this.boardEl.style.gridTemplateColumns = `repeat(${this.game.cols}, 40px)`;
         this.cells = [];
@@ -74,7 +87,12 @@ class MinesweeperUI {
     onRightClick(r: number, c: number) {
         if (this.game.toggleFlag(r, c)) {
             this.updateCell(r, c);
+            this.updateMineCount();
         }
+    }
+
+    updateMineCount() {
+        this.mineCountEl.textContent = `💣 ${this.game.getRemainingMines()}`;
     }
 
     updateCell(r: number, c: number) {

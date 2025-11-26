@@ -54,9 +54,13 @@ describe("MinesweeperGame", () => {
         const r = 0, c = 0;
         game.toggleFlag(r, c);
         expect(game.grid[r][c].flagged).toBe(true);
+        expect(game.flagCount).toBe(1);
+        expect(game.getRemainingMines()).toBe(9);
 
         game.toggleFlag(r, c);
         expect(game.grid[r][c].flagged).toBe(false);
+        expect(game.flagCount).toBe(0);
+        expect(game.getRemainingMines()).toBe(10);
     });
 
     test("should not reveal flagged cell", () => {

@@ -13,6 +13,7 @@ export class MinesweeperGame {
     revealedCount = 0;
     gameOver = false;
     won = false;
+    flagCount = 0;
 
     constructor(rows: number, cols: number, mines: number) {
         this.rows = rows;
@@ -25,6 +26,7 @@ export class MinesweeperGame {
         this.gameOver = false;
         this.won = false;
         this.revealedCount = 0;
+        this.flagCount = 0;
 
         // Create grid
         this.grid = Array.from({ length: this.rows }, () =>
@@ -127,8 +129,21 @@ export class MinesweeperGame {
 
     toggleFlag(r: number, c: number): boolean {
         if (this.gameOver || this.grid[r][c].revealed) return false;
-        this.grid[r][c].flagged = !this.grid[r][c].flagged;
+
+        const cell = this.grid[r][c];
+        cell.flagged = !cell.flagged;
+
+        if (cell.flagged) {
+            this.flagCount++;
+        } else {
+            this.flagCount--;
+        }
+
         return true;
+    }
+
+    getRemainingMines(): number {
+        return this.mines - this.flagCount;
     }
 
     private checkWin() {
