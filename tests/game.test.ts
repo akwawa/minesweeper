@@ -144,4 +144,82 @@ describe("MinesweeperGame", () => {
         expect(game.gameOver).toBe(true);
         expect(game.won).toBe(true);
     });
+
+    test("should chord successfully", () => {
+        // Setup:
+        // M 1
+        // 1 1
+        // Force a mine at 0,0
+        // But wait, first click protection moves mines.
+        // So we need to reveal first, then find a configuration.
+
+        // Let's just mock the grid for this specific test to be easier?
+        // Or just play the game.
+
+        // Reveal 0,0 to start.
+        game.reveal(0, 0);
+
+        // Find a revealed cell with adjacent mines > 0
+        let r = -1, c = -1;
+        for (let i = 0; i < 10; i++) {
+            for (let j = 0; j < 10; j++) {
+                if (game.grid[i][j].revealed && game.grid[i][j].adjacent > 0) {
+                    r = i; c = j;
+                    break;
+                }
+            }
+            if (r !== -1) break;
+        }
+
+        if (r === -1) return; // Should not happen on 10x10 with 10 mines usually
+
+        // Find adjacent neighbors (including mines and non-mines)
+        const neighbors = [];
+        for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+                if (dr === 0 && dc === 0) continue;
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < 10 && nc >= 0 && nc < 10) {
+                    neighbors.push({ r: nr, c: nc });
+                }
+            }
+        }
+
+        // Flag all adjacent mines
+        for (const n of neighbors) {
+            if (game.grid[n.r][n.c].mine) {
+                game.toggleFlag(n.r, n.c);
+            }
+        }
+
+        // Chord
+        const result = game.chord(r, c);
+
+        // Verify adjacent safe cells are revealed
+        for (const n of neighbors) {
+            if (!game.grid[n.r][n.c].mine) {
+                expect(game.grid[n.r][n.c].revealed).toBe(true);
+            }
+        }
+    });
+
+    test("should not chord if flags are insufficient", () => {
+        game.reveal(0, 0);
+
+        // Find a revealed cell with adjacent mines > 0
+        let r = -1, c = -1;
+        for (let i = 0; i < 10; i++) {
+            for (let j = 0; j < 10; j++) {
+                if (game.grid[i][j].revealed && game.grid[i][j].adjacent > 0) {
+                    r = i; c = j;
+                    break;
+                }
+            }
+            if (r !== -1) break;
+        }
+
+        // Don't flag anything
+        const result = game.chord(r, c);
+        expect(result.changes.length).toBe(0);
+    });
 });

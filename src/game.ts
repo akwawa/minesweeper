@@ -121,6 +121,49 @@ export class MinesweeperGame {
         return { hitMine: false, changes };
     }
 
+    chord(r: number, c: number): { hitMine: boolean; changes: { r: number, c: number }[] } {
+        if (this.gameOver || !this.grid[r][c].revealed) {
+            return { hitMine: false, changes: [] };
+        }
+
+        const cell = this.grid[r][c];
+        const dirs = [
+            [-1, -1], [-1, 0], [-1, 1],
+            [0, -1], [0, 1],
+            [1, -1], [1, 0], [1, 1],
+        ];
+
+        // Count adjacent flags
+        let flagCount = 0;
+        for (const [dr, dc] of dirs) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
+                if (this.grid[nr][nc].flagged) flagCount++;
+            }
+        }
+
+        if (flagCount !== cell.adjacent) {
+            return { hitMine: false, changes: [] };
+        }
+
+        // Reveal neighbors
+        let hitMine = false;
+        const changes: { r: number, c: number }[] = [];
+
+        for (const [dr, dc] of dirs) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
+                if (!this.grid[nr][nc].flagged && !this.grid[nr][nc].revealed) {
+                    const result = this.reveal(nr, nc);
+                    if (result.hitMine) hitMine = true;
+                    changes.push(...result.changes);
+                }
+            }
+        }
+
+        return { hitMine, changes };
+    }
+
     private floodFill(r: number, c: number): { r: number, c: number }[] {
         const changes: { r: number, c: number }[] = [];
         const dirs = [

@@ -62,6 +62,10 @@ class MinesweeperUI {
                     e.preventDefault();
                     this.onRightClick(r, c);
                 };
+                el.ondblclick = (e) => {
+                    e.preventDefault();
+                    this.onDoubleClick(r, c);
+                };
 
                 this.boardEl.appendChild(el);
                 rowCells.push(el);
@@ -96,6 +100,24 @@ class MinesweeperUI {
         if (this.game.toggleFlag(r, c)) {
             this.updateCell(r, c);
             this.updateMineCount();
+        }
+    }
+
+    onDoubleClick(r: number, c: number) {
+        const result = this.game.chord(r, c);
+
+        for (const change of result.changes) {
+            this.updateCell(change.r, change.c);
+        }
+
+        if (this.game.gameOver) {
+            this.revealAll();
+            this.restartBtn.style.display = "block";
+            if (result.hitMine) {
+                setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
+            } else if (this.game.won) {
+                setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
+            }
         }
     }
 
