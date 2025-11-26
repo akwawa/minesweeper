@@ -14,7 +14,7 @@ Ce fichier liste les améliorations prévues pour le projet Démineur.
 - [x] **Compteur de mines** : Afficher le nombre de mines restantes (Mines totales - Drapeaux posés).
 - [x] **Chronomètre** : Ajouter un timer pour suivre le temps de jeu.
 - [x] **Protection au premier clic** : Garantir que le premier clic n'est jamais une mine.
-- [ ] **Double clic (Chording)** : Révéler les cases adjacentes si le bon nombre de drapeaux est posé autour d'un chiffre.
+- [x] **Double clic (Chording)** : Révéler les cases adjacentes si le bon nombre de drapeaux est posé autour d'un chiffre.
 
 ## 🎨 Interface (UI/UX)
 - [ ] **Design moderne** : Améliorer le style CSS (couleurs, ombres, police).

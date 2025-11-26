@@ -1,102 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --bg-color: #e2e8f0;
+  --container-bg: #ffffff;
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --text-color: #1e293b;
+  --cell-bg: #cbd5e1;
+  --cell-hover: #dbeafe;
+  --cell-revealed: #f1f5f9;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-container {
+  background: var(--container-bg);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #e9eef3;
-  margin: 0;
-  padding: 20px;
+  gap: 1.5rem;
 }
 
-h1 {
-  margin-bottom: 10px;
-  color: #333;
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.game-board-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 #controls {
-  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-button {
-  padding: 8px 16px;
-  border: none;
-  background: #4a90e2;
-  color: white;
+.control-group select {
+  padding: 0.5rem 1rem;
   border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
   cursor: pointer;
-  font-size: 16px;
-  transition: 0.2s;
+  outline: none;
 }
 
-button:hover {
-  background: #3c7ac2;
+.stats {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.restart-btn {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: none; /* Hidden by default */
+}
+
+.restart-btn:hover {
+  background-color: var(--primary-hover);
 }
 
 #board {
   display: grid;
-  gap: 3px;
-  padding: 10px;
-  background: #c0c7ce;
-  border: 3px solid #9aa0a6;
-  border-radius: 8px;
+  gap: 2px;
+  background: #94a3b8;
+  padding: 4px;
+  border-radius: var(--border-radius);
+  user-select: none;
 }
 
 .cell {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(180deg, #f0f0f0, #d9d9d9);
-  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--cell-bg);
+  border-radius: 2px;
   display: flex;
   justify-content: center;
   align-items: center;
+  font-weight: 700;
+  font-size: 1.2rem;
   cursor: pointer;
-  user-select: none;
-  font-size: 20px;
-  font-weight: bold;
-  transition: transform 0.1s ease, background 0.2s;
+  transition: background-color 0.1s;
+  box-shadow: inset 2px 2px 0px rgba(255, 255, 255, 0.4), inset -2px -2px 0px rgba(0, 0, 0, 0.1);
 }
 
-.cell:hover {
-  transform: scale(1.05);
+.cell:hover:not(.revealed) {
+  background-color: var(--cell-hover);
 }
 
-.revealed {
-  background: #ececec;
+.cell.revealed {
+  background-color: var(--cell-revealed);
+  box-shadow: none;
   cursor: default;
+  border: 1px solid #e2e8f0;
 }
 
-.mine {
-  background: #e74c3c !important;
+.cell.mine {
+  background-color: #ef4444 !important;
   color: white;
+  border: none;
 }
 
-.flag {
-  background: #f4d03f !important;
-  color: #c0392b;
+.cell.flag {
+  color: #ef4444;
 }
 
-/* Couleurs des nombres */
-.num1 {
-  color: #1976d2;
-}
-.num2 {
-  color: #388e3c;
-}
-.num3 {
-  color: #d32f2f;
-}
-.num4 {
-  color: #7b1fa2;
-}
-.num5 {
-  color: #e65100;
-}
-.num6 {
-  color: #0097a7;
-}
-.num7 {
-  color: #616161;
-}
-.num8 {
-  color: #000000;
+/* Number Colors */
+.num1 { color: #2563eb; }
+.num2 { color: #16a34a; }
+.num3 { color: #dc2626; }
+.num4 { color: #7c3aed; }
+.num5 { color: #ea580c; }
+.num6 { color: #0891b2; }
+.num7 { color: #475569; }
+.num8 { color: #1e293b; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .game-container {
+    padding: 1rem;
+    width: 95%;
+  }
+  
+  #controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .stats {
+    justify-content: center;
+  }
+  
+  .cell {
+    width: 25px;
+    height: 25px;
+    font-size: 1rem;
+  }
 }

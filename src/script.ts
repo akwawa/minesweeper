@@ -39,7 +39,7 @@ class MinesweeperUI {
     initUI() {
         this.updateMineCount();
         this.boardEl.innerHTML = "";
-        this.boardEl.style.gridTemplateColumns = `repeat(${this.game.cols}, 40px)`;
+        this.boardEl.style.gridTemplateColumns = `repeat(${this.game.cols}, 30px)`;
         this.cells = [];
 
         for (let r = 0; r < this.game.rows; r++) {
