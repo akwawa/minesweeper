@@ -99,7 +99,8 @@ header h1 {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s;
-  display: none; /* Hidden by default */
+  display: none;
+  /* Hidden by default */
 }
 
 .restart-btn:hover {
@@ -152,35 +153,83 @@ header h1 {
 }
 
 /* Number Colors */
-.num1 { color: #2563eb; }
-.num2 { color: #16a34a; }
-.num3 { color: #dc2626; }
-.num4 { color: #7c3aed; }
-.num5 { color: #ea580c; }
-.num6 { color: #0891b2; }
-.num7 { color: #475569; }
-.num8 { color: #1e293b; }
+.num1 {
+  color: #2563eb;
+}
+
+.num2 {
+  color: #16a34a;
+}
+
+.num3 {
+  color: #dc2626;
+}
+
+.num4 {
+  color: #7c3aed;
+}
+
+.num5 {
+  color: #ea580c;
+}
+
+.num6 {
+  color: #0891b2;
+}
+
+.num7 {
+  color: #475569;
+}
+
+.num8 {
+  color: #1e293b;
+}
 
 /* Responsive adjustments */
 @media (max-width: 600px) {
   .game-container {
     padding: 1rem;
     width: 95%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
-  
+
   #controls {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.5rem;
   }
-  
-  .stats {
+
+  .control-group,
+  .stats,
+  .restart-btn {
+    width: 100%;
     justify-content: center;
   }
-  
+
+  .control-group select {
+    width: 100%;
+  }
+
+  .game-board-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    /* Allow horizontal scroll for large boards */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #board {
+    /* Ensure board doesn't shrink below its content size */
+    flex-shrink: 0;
+  }
+
   .cell {
-    width: 25px;
-    height: 25px;
-    font-size: 1rem;
+    /* Keep cells touch-friendly size */
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
   }
 }
 
@@ -190,6 +239,7 @@ header h1 {
     transform: scale(0.5);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -197,15 +247,33 @@ header h1 {
 }
 
 @keyframes pop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-2px) rotate(-5deg); }
-  75% { transform: translateX(2px) rotate(5deg); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-2px) rotate(-5deg);
+  }
+
+  75% {
+    transform: translateX(2px) rotate(5deg);
+  }
 }
 
 .cell.revealed {
