@@ -20,4 +20,4 @@ Ce fichier liste les améliorations prévues pour le projet Démineur.
 - [x] **Design moderne** : Améliorer le style CSS (couleurs, ombres, police).
 - [x] **Animations** : Ajouter des transitions pour la révélation des cases et la fin de partie.
 - [x] **Responsive Design** : Adapter l'affichage pour les mobiles.
-- [ ] **Mode Sombre** : Ajouter un thème sombre.
+- [x] **Mode Sombre** : Ajouter un thème sombre.
