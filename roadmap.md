@@ -17,7 +17,7 @@ Ce fichier liste les améliorations prévues pour le projet Démineur.
 - [x] **Double clic (Chording)** : Révéler les cases adjacentes si le bon nombre de drapeaux est posé autour d'un chiffre.
 
 ## 🎨 Interface (UI/UX)
-- [ ] **Design moderne** : Améliorer le style CSS (couleurs, ombres, police).
+- [x] **Design moderne** : Améliorer le style CSS (couleurs, ombres, police).
 - [ ] **Animations** : Ajouter des transitions pour la révélation des cases et la fin de partie.
 - [ ] **Responsive Design** : Adapter l'affichage pour les mobiles.
 - [ ] **Mode Sombre** : Ajouter un thème sombre.
