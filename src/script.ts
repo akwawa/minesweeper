@@ -9,15 +9,34 @@ class MinesweeperUI {
     difficultySelect = document.getElementById("difficulty") as HTMLSelectElement;
     mineCountEl = document.getElementById("mine-count")!;
     timerEl = document.getElementById("timer")!;
+    themeToggle = document.getElementById("theme-toggle")!;
     timerInterval: number | null = null;
 
     constructor() {
         this.difficultySelect.onchange = () => this.restart();
         this.restartBtn.onclick = () => this.restart();
+        this.themeToggle.onclick = () => this.toggleTheme();
+
+        this.loadTheme();
         this.restart();
 
         // Start UI timer loop
         setInterval(() => this.updateTimer(), 1000);
+    }
+
+    toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
+        this.themeToggle.textContent = isDark ? "☀️" : "🌙";
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+    }
+
+    loadTheme() {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.body.classList.add("dark-mode");
+            this.themeToggle.textContent = "☀️";
+        }
     }
 
     restart() {

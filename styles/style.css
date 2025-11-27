@@ -13,6 +13,16 @@
   --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
+.dark-mode {
+  --bg-color: #0f172a;
+  --container-bg: #1e293b;
+  --text-color: #f1f5f9;
+  --cell-bg: #334155;
+  --cell-hover: #475569;
+  --cell-revealed: #0f172a;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-color);
@@ -22,6 +32,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .game-container {
@@ -33,6 +44,14 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
+  transition: background-color 0.3s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 header h1 {
@@ -40,7 +59,20 @@ header h1 {
   font-size: 2rem;
   font-weight: 700;
   color: var(--text-color);
-  text-align: center;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+#theme-toggle:hover {
+  background-color: rgba(128, 128, 128, 0.2);
 }
 
 .game-board-wrapper {
