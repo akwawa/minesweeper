@@ -1,7 +1,9 @@
 import { MinesweeperGame } from "./game";
+import { SoundManager } from "./sound";
 
 class MinesweeperUI {
     game!: MinesweeperGame;
+    soundManager = new SoundManager();
     boardEl = document.getElementById("board")!;
     restartBtn = document.getElementById("restart")!;
     cells: HTMLElement[][] = [];
@@ -10,6 +12,7 @@ class MinesweeperUI {
     mineCountEl = document.getElementById("mine-count")!;
     timerEl = document.getElementById("timer")!;
     themeToggle = document.getElementById("theme-toggle")!;
+    soundToggle = document.getElementById("sound-toggle")!;
 
     // Leaderboard elements
     leaderboardBtn = document.getElementById("leaderboard-btn")!;
@@ -26,9 +29,13 @@ class MinesweeperUI {
     timerInterval: number | null = null;
 
     constructor() {
-        this.difficultySelect.onchange = () => this.restart();
+        this.difficultySelect.onchange = () => {
+            this.toggleCustomControls();
+            this.restart();
+        };
         this.restartBtn.onclick = () => this.restart();
         this.themeToggle.onclick = () => this.toggleTheme();
+        this.soundToggle.onclick = () => this.toggleSound();
 
         // Leaderboard listeners
         this.leaderboardBtn.onclick = () => this.openLeaderboard();
@@ -40,10 +47,20 @@ class MinesweeperUI {
         };
 
         this.loadTheme();
+        this.updateSoundIcon();
         this.restart();
 
         // Start UI timer loop
         setInterval(() => this.updateTimer(), 1000);
+    }
+
+    toggleSound() {
+        const isMuted = this.soundManager.toggleMute();
+        this.soundToggle.textContent = isMuted ? "🔇" : "🔊";
+    }
+
+    updateSoundIcon() {
+        this.soundToggle.textContent = this.soundManager.isMuted() ? "🔇" : "🔊";
     }
 
     toggleTheme() {
@@ -58,6 +75,14 @@ class MinesweeperUI {
         if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
             document.body.classList.add("dark-mode");
             this.themeToggle.textContent = "☀️";
+        }
+    }
+
+    toggleCustomControls() {
+        if (this.difficultySelect.value === "custom") {
+            this.customControls.classList.remove("hidden");
+        } else {
+            this.customControls.classList.add("hidden");
         }
     }
 
@@ -176,6 +201,10 @@ class MinesweeperUI {
     onLeftClick(r: number, c: number) {
         const result = this.game.reveal(r, c);
 
+        if (result.changes.length > 0) {
+            this.soundManager.playClick();
+        }
+
         // Update revealed cells
         for (const change of result.changes) {
             this.updateCell(change.r, change.c);
@@ -188,8 +217,10 @@ class MinesweeperUI {
             this.revealAll();
             this.restartBtn.style.display = "block";
             if (result.hitMine) {
+                this.soundManager.playExplosion();
                 setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
             } else if (this.game.won) {
+                this.soundManager.playWin();
                 const time = this.game.getElapsedTime();
                 this.saveScore(this.difficultySelect.value, time);
                 setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
@@ -199,6 +230,7 @@ class MinesweeperUI {
 
     onRightClick(r: number, c: number) {
         if (this.game.toggleFlag(r, c)) {
+            this.soundManager.playFlag();
             this.updateCell(r, c);
             this.updateMineCount();
         }
@@ -206,6 +238,10 @@ class MinesweeperUI {
 
     onDoubleClick(r: number, c: number) {
         const result = this.game.chord(r, c);
+
+        if (result.changes.length > 0) {
+            this.soundManager.playClick();
+        }
 
         for (const change of result.changes) {
             this.updateCell(change.r, change.c);
@@ -215,8 +251,10 @@ class MinesweeperUI {
             this.revealAll();
             this.restartBtn.style.display = "block";
             if (result.hitMine) {
+                this.soundManager.playExplosion();
                 setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
             } else if (this.game.won) {
+                this.soundManager.playWin();
                 const time = this.game.getElapsedTime();
                 this.saveScore(this.difficultySelect.value, time);
                 setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);

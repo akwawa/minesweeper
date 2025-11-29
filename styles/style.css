@@ -67,7 +67,8 @@ header h1 {
 }
 
 #theme-toggle,
-#leaderboard-btn {
+#leaderboard-btn,
+#sound-toggle {
   background: none;
   border: none;
   font-size: 1.5rem;
@@ -78,7 +79,8 @@ header h1 {
 }
 
 #theme-toggle:hover,
-#leaderboard-btn:hover {
+#leaderboard-btn:hover,
+#sound-toggle:hover {
   background-color: rgba(128, 128, 128, 0.2);
 }
 

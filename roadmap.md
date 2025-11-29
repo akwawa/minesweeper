@@ -23,8 +23,8 @@ Ce fichier liste les améliorations prévues pour le projet Démineur.
 - [x] **Mode Sombre** : Ajouter un thème sombre. (v1.1.0)
 
 ## 🚀 Futures Améliorations
-- [ ] **Tableau des Scores (Leaderboard)** : Sauvegarder les meilleurs temps pour chaque difficulté (localStorage).
-- [ ] **Difficulté Personnalisée** : Permettre au joueur de choisir ses propres dimensions et nombre de mines.
+- [x] **Tableau des Scores (Leaderboard)** : Sauvegarder les meilleurs temps pour chaque difficulté (localStorage). (v1.2.0)
+- [x] **Difficulté Personnalisée** : Permettre au joueur de choisir ses propres dimensions et nombre de mines. (v1.2.0)
 - [ ] **Effets Sonores** : Ajouter des bruitages (clic, drapeau, explosion, victoire).
 - [ ] **Support Mobile Avancé** : Ajouter le "Long Press" pour poser des drapeaux et le Zoom/Pan pour les grandes grilles.
 - [ ] **PWA (Progressive Web App)** : Rendre le jeu installable sur téléphone et PC.
