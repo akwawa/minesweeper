@@ -11,7 +11,10 @@
   <div class="game-container">
     <header>
       <h1>Démineur</h1>
-      <button id="theme-toggle" aria-label="Changer de thème">🌙</button>
+      <div class="header-controls">
+        <button id="leaderboard-btn" aria-label="Voir les scores">🏆</button>
+        <button id="theme-toggle" aria-label="Changer de thème">🌙</button>
+      </div>
     </header>
 
     <div class="game-board-wrapper">
@@ -21,7 +24,15 @@
             <option value="beginner">Débutant (9x9)</option>
             <option value="intermediate">Intermédiaire (16x16)</option>
             <option value="expert">Expert (30x16)</option>
+            <option value="custom">Personnalisé</option>
           </select>
+        </div>
+
+        <div id="custom-controls" class="control-group hidden">
+          <input type="number" id="custom-rows" placeholder="Lignes" min="5" max="50" value="20" aria-label="Lignes">
+          <input type="number" id="custom-cols" placeholder="Colonnes" min="5" max="50" value="20"
+            aria-label="Colonnes">
+          <input type="number" id="custom-mines" placeholder="Mines" min="1" max="999" value="50" aria-label="Mines">
         </div>
 
         <div class="stats">
@@ -33,6 +44,15 @@
       </div>
 
       <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>🏆 Meilleurs Scores</h2>
+      <div id="leaderboard-list"></div>
     </div>
   </div>
 

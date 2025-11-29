@@ -10,12 +10,34 @@ class MinesweeperUI {
     mineCountEl = document.getElementById("mine-count")!;
     timerEl = document.getElementById("timer")!;
     themeToggle = document.getElementById("theme-toggle")!;
+
+    // Leaderboard elements
+    leaderboardBtn = document.getElementById("leaderboard-btn")!;
+    leaderboardModal = document.getElementById("leaderboard-modal")!;
+    closeModalBtn = document.querySelector(".close-modal") as HTMLElement;
+    leaderboardList = document.getElementById("leaderboard-list")!;
+
+    // Custom controls
+    customControls = document.getElementById("custom-controls")!;
+    customRowsInput = document.getElementById("custom-rows") as HTMLInputElement;
+    customColsInput = document.getElementById("custom-cols") as HTMLInputElement;
+    customMinesInput = document.getElementById("custom-mines") as HTMLInputElement;
+
     timerInterval: number | null = null;
 
     constructor() {
         this.difficultySelect.onchange = () => this.restart();
         this.restartBtn.onclick = () => this.restart();
         this.themeToggle.onclick = () => this.toggleTheme();
+
+        // Leaderboard listeners
+        this.leaderboardBtn.onclick = () => this.openLeaderboard();
+        this.closeModalBtn.onclick = () => this.closeLeaderboard();
+        window.onclick = (e) => {
+            if (e.target === this.leaderboardModal) {
+                this.closeLeaderboard();
+            }
+        };
 
         this.loadTheme();
         this.restart();
@@ -39,6 +61,50 @@ class MinesweeperUI {
         }
     }
 
+    openLeaderboard() {
+        this.updateLeaderboardUI();
+        this.leaderboardModal.classList.remove("hidden");
+    }
+
+    closeLeaderboard() {
+        this.leaderboardModal.classList.add("hidden");
+    }
+
+    getScores(): Record<string, number | null> {
+        const scores = localStorage.getItem("minesweeper_scores");
+        return scores ? JSON.parse(scores) : { beginner: null, intermediate: null, expert: null };
+    }
+
+    saveScore(difficulty: string, time: number) {
+        const scores = this.getScores();
+        const currentBest = scores[difficulty];
+
+        if (currentBest === null || time < currentBest) {
+            scores[difficulty] = time;
+            localStorage.setItem("minesweeper_scores", JSON.stringify(scores));
+            alert(`🏆 Nouveau record pour ${difficulty} : ${time} secondes !`);
+        }
+    }
+
+    updateLeaderboardUI() {
+        const scores = this.getScores();
+        const difficulties = {
+            beginner: "Débutant",
+            intermediate: "Intermédiaire",
+            expert: "Expert"
+        };
+
+        this.leaderboardList.innerHTML = Object.entries(difficulties).map(([key, label]) => {
+            const time = scores[key];
+            return `
+                <div class="score-row">
+                    <span>${label}</span>
+                    <span>${time !== null ? time + 's' : '-'}</span>
+                </div>
+            `;
+        }).join("");
+    }
+
     restart() {
         const difficulty = this.difficultySelect.value;
         let rows = 9, cols = 9, mines = 10;
@@ -47,6 +113,20 @@ class MinesweeperUI {
             rows = 16; cols = 16; mines = 40;
         } else if (difficulty === "expert") {
             rows = 16; cols = 30; mines = 99;
+        } else if (difficulty === "custom") {
+            rows = parseInt(this.customRowsInput.value) || 9;
+            cols = parseInt(this.customColsInput.value) || 9;
+            mines = parseInt(this.customMinesInput.value) || 10;
+
+            // Validation
+            rows = Math.max(5, Math.min(50, rows));
+            cols = Math.max(5, Math.min(50, cols));
+            mines = Math.max(1, Math.min(rows * cols - 1, mines));
+
+            // Update inputs with clamped values
+            this.customRowsInput.value = String(rows);
+            this.customColsInput.value = String(cols);
+            this.customMinesInput.value = String(mines);
         }
 
         this.game = new MinesweeperGame(rows, cols, mines);
@@ -110,6 +190,8 @@ class MinesweeperUI {
             if (result.hitMine) {
                 setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
             } else if (this.game.won) {
+                const time = this.game.getElapsedTime();
+                this.saveScore(this.difficultySelect.value, time);
                 setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
             }
         }
@@ -135,6 +217,8 @@ class MinesweeperUI {
             if (result.hitMine) {
                 setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
             } else if (this.game.won) {
+                const time = this.game.getElapsedTime();
+                this.saveScore(this.difficultySelect.value, time);
                 setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
             }
         }
