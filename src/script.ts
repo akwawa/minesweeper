@@ -27,6 +27,8 @@ class MinesweeperUI {
     customMinesInput = document.getElementById("custom-mines") as HTMLInputElement;
 
     timerInterval: number | null = null;
+    longPressTimer: number | null = null;
+    isLongPress: boolean = false;
 
     constructor() {
         this.difficultySelect.onchange = () => {
@@ -160,6 +162,10 @@ class MinesweeperUI {
         this.updateTimer();
     }
 
+
+
+    // ... (existing methods)
+
     initUI() {
         this.updateMineCount();
         this.boardEl.innerHTML = "";
@@ -175,7 +181,12 @@ class MinesweeperUI {
                 el.setAttribute("tabindex", "0");
                 el.setAttribute("aria-label", `Cellule ${r}, ${c}`);
 
-                el.onclick = () => this.onLeftClick(r, c);
+                // Mouse events
+                el.onclick = (e) => {
+                    // Prevent double firing on touch devices that emulate click
+                    if (e.detail === 0) return;
+                    this.onLeftClick(r, c);
+                };
                 el.onkeydown = (e) => {
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
@@ -191,12 +202,51 @@ class MinesweeperUI {
                     this.onDoubleClick(r, c);
                 };
 
+                // Touch events for Long Press
+                el.ontouchstart = (e) => this.handleTouchStart(e, r, c);
+                el.ontouchend = (e) => this.handleTouchEnd(e, r, c);
+                el.ontouchmove = () => this.handleTouchMove();
+
                 this.boardEl.appendChild(el);
                 rowCells.push(el);
             }
             this.cells.push(rowCells);
         }
     }
+
+    handleTouchStart(e: TouchEvent, r: number, c: number) {
+        // e.preventDefault(); // Don't prevent default here to allow scrolling if moved
+        this.isLongPress = false;
+        this.longPressTimer = window.setTimeout(() => {
+            this.isLongPress = true;
+            if (navigator.vibrate) navigator.vibrate(50);
+            this.onRightClick(r, c);
+        }, 500);
+    }
+
+    handleTouchEnd(e: TouchEvent, r: number, c: number) {
+        if (this.longPressTimer) {
+            clearTimeout(this.longPressTimer);
+            this.longPressTimer = null;
+        }
+
+        if (this.isLongPress) {
+            e.preventDefault(); // Prevent click if it was a long press
+        } else {
+            // It was a short tap, treat as left click
+            // We don't call onLeftClick here because the browser will fire a click event
+            // But we might need to prevent ghost clicks if we handled it manually
+        }
+    }
+
+    handleTouchMove() {
+        if (this.longPressTimer) {
+            clearTimeout(this.longPressTimer);
+            this.longPressTimer = null;
+        }
+    }
+
+    // ... (rest of methods)
 
     onLeftClick(r: number, c: number) {
         const result = this.game.reveal(r, c);
