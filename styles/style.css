@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
 :root {
+  /* Default (Modern) */
   --bg-color: #e2e8f0;
   --container-bg: #ffffff;
   --primary-color: #3b82f6;
@@ -11,16 +12,60 @@
   --cell-revealed: #f1f5f9;
   --border-radius: 8px;
   --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --font-family: 'Inter', sans-serif;
 }
 
-.dark-mode {
-  --bg-color: #0f172a;
-  --container-bg: #1e293b;
-  --text-color: #f1f5f9;
-  --cell-bg: #334155;
-  --cell-hover: #475569;
-  --cell-revealed: #0f172a;
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+[data-theme="retro"] {
+  --bg-color: #008080;
+  --container-bg: #c0c0c0;
+  --primary-color: #000080;
+  --primary-hover: #1010a0;
+  --text-color: #000000;
+  --cell-bg: #c0c0c0;
+  --cell-hover: #d0d0d0;
+  --cell-revealed: #c0c0c0;
+  --border-radius: 0px;
+  --shadow: 4px 4px 0px 0px #000000;
+  --font-family: 'Courier New', monospace;
+}
+
+[data-theme="pastel"] {
+  --bg-color: #fdf2f8;
+  --container-bg: #fff1f2;
+  --primary-color: #f472b6;
+  --primary-hover: #db2777;
+  --text-color: #881337;
+  --cell-bg: #fbcfe8;
+  --cell-hover: #fce7f3;
+  --cell-revealed: #fff1f2;
+  --border-radius: 20px;
+  --shadow: 0 4px 6px -1px rgba(244, 114, 182, 0.3);
+  --font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+}
+
+[data-theme="cyberpunk"] {
+  --bg-color: #000000;
+  --container-bg: #111111;
+  --primary-color: #00ff00;
+  --primary-hover: #00cc00;
+  --text-color: #00ff00;
+  --cell-bg: #222222;
+  --cell-hover: #333333;
+  --cell-revealed: #000000;
+  --border-radius: 4px;
+  --shadow: 0 0 10px #00ff00;
+  --font-family: 'Consolas', monospace;
+}
+
+#theme-select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--text-color);
+  background-color: var(--container-bg);
+  color: var(--text-color);
+  font-family: inherit;
+  cursor: pointer;
+  margin-left: 0.5rem;
 }
 
 body {
@@ -406,13 +451,27 @@ header h1 {
 }
 
 @keyframes hint-green {
-  0%, 100% { background-color: var(--cell-bg); }
-  50% { background-color: #4ade80; }
+
+  0%,
+  100% {
+    background-color: var(--cell-bg);
+  }
+
+  50% {
+    background-color: #4ade80;
+  }
 }
 
 @keyframes hint-yellow {
-  0%, 100% { background-color: var(--cell-bg); }
-  50% { background-color: #facc15; }
+
+  0%,
+  100% {
+    background-color: var(--cell-bg);
+  }
+
+  50% {
+    background-color: #facc15;
+  }
 }
 
 .hint-reveal {

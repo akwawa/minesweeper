@@ -11,10 +11,10 @@ class MinesweeperUI {
     difficultySelect = document.getElementById("difficulty") as HTMLSelectElement;
     mineCountEl = document.getElementById("mine-count")!;
     timerEl = document.getElementById("timer")!;
-    themeToggle = document.getElementById("theme-toggle")!;
+    themeSelect = document.getElementById("theme-select") as HTMLSelectElement;
     soundToggle = document.getElementById("sound-toggle")!;
     hintBtn = document.getElementById("hint-btn")!;
-    
+
     // Leaderboard elements
     leaderboardBtn = document.getElementById("leaderboard-btn")!;
     leaderboardModal = document.getElementById("leaderboard-modal")!;
@@ -37,10 +37,10 @@ class MinesweeperUI {
             this.restart();
         };
         this.restartBtn.onclick = () => this.restart();
-        this.themeToggle.onclick = () => this.toggleTheme();
+        this.themeSelect.onchange = () => this.setTheme(this.themeSelect.value);
         this.soundToggle.onclick = () => this.toggleSound();
         this.hintBtn.onclick = () => this.showHint();
-        
+
         // Leaderboard listeners
         this.leaderboardBtn.onclick = () => this.openLeaderboard();
         this.closeModalBtn.onclick = () => this.closeLeaderboard();
@@ -63,7 +63,7 @@ class MinesweeperUI {
         if (hint) {
             const el = this.cells[hint.r][hint.c];
             const className = hint.action === 'reveal' ? 'hint-reveal' : 'hint-flag';
-            
+
             // Reset animation
             el.classList.remove('hint-reveal', 'hint-flag');
             void el.offsetWidth; // Trigger reflow
@@ -87,19 +87,15 @@ class MinesweeperUI {
         this.soundToggle.textContent = this.soundManager.isMuted() ? "🔇" : "🔊";
     }
 
-    toggleTheme() {
-        document.body.classList.toggle("dark-mode");
-        const isDark = document.body.classList.contains("dark-mode");
-        this.themeToggle.textContent = isDark ? "☀️" : "🌙";
-        localStorage.setItem("theme", isDark ? "dark" : "light");
+    setTheme(theme: string) {
+        document.body.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
     }
 
     loadTheme() {
-        const savedTheme = localStorage.getItem("theme");
-        if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-            document.body.classList.add("dark-mode");
-            this.themeToggle.textContent = "☀️";
-        }
+        const savedTheme = localStorage.getItem("theme") || "modern";
+        this.setTheme(savedTheme);
+        this.themeSelect.value = savedTheme;
     }
 
     toggleCustomControls() {
