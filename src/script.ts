@@ -1,31 +1,31 @@
-import { MinesweeperGame } from "./game";
-import { SoundManager } from "./sound";
+import { MinesweeperGame } from './game';
+import { SoundManager } from './sound';
 
 class MinesweeperUI {
     game!: MinesweeperGame;
     soundManager = new SoundManager();
-    boardEl = document.getElementById("board")!;
-    restartBtn = document.getElementById("restart")!;
+    boardEl = document.getElementById('board')!;
+    restartBtn = document.getElementById('restart')!;
     cells: HTMLElement[][] = [];
 
-    difficultySelect = document.getElementById("difficulty") as HTMLSelectElement;
-    mineCountEl = document.getElementById("mine-count")!;
-    timerEl = document.getElementById("timer")!;
-    themeSelect = document.getElementById("theme-select") as HTMLSelectElement;
-    soundToggle = document.getElementById("sound-toggle")!;
-    hintBtn = document.getElementById("hint-btn")!;
+    difficultySelect = document.getElementById('difficulty') as HTMLSelectElement;
+    mineCountEl = document.getElementById('mine-count')!;
+    timerEl = document.getElementById('timer')!;
+    themeSelect = document.getElementById('theme-select') as HTMLSelectElement;
+    soundToggle = document.getElementById('sound-toggle')!;
+    hintBtn = document.getElementById('hint-btn')!;
 
     // Leaderboard elements
-    leaderboardBtn = document.getElementById("leaderboard-btn")!;
-    leaderboardModal = document.getElementById("leaderboard-modal")!;
-    closeModalBtn = document.querySelector(".close-modal") as HTMLElement;
-    leaderboardList = document.getElementById("leaderboard-list")!;
+    leaderboardBtn = document.getElementById('leaderboard-btn')!;
+    leaderboardModal = document.getElementById('leaderboard-modal')!;
+    closeModalBtn = document.querySelector('.close-modal') as HTMLElement;
+    leaderboardList = document.getElementById('leaderboard-list')!;
 
     // Custom controls
-    customControls = document.getElementById("custom-controls")!;
-    customRowsInput = document.getElementById("custom-rows") as HTMLInputElement;
-    customColsInput = document.getElementById("custom-cols") as HTMLInputElement;
-    customMinesInput = document.getElementById("custom-mines") as HTMLInputElement;
+    customControls = document.getElementById('custom-controls')!;
+    customRowsInput = document.getElementById('custom-rows') as HTMLInputElement;
+    customColsInput = document.getElementById('custom-cols') as HTMLInputElement;
+    customMinesInput = document.getElementById('custom-mines') as HTMLInputElement;
 
     timerInterval: number | null = null;
     longPressTimer: number | null = null;
@@ -80,43 +80,43 @@ class MinesweeperUI {
 
     toggleSound() {
         const isMuted = this.soundManager.toggleMute();
-        this.soundToggle.textContent = isMuted ? "🔇" : "🔊";
+        this.soundToggle.textContent = isMuted ? '🔇' : '🔊';
     }
 
     updateSoundIcon() {
-        this.soundToggle.textContent = this.soundManager.isMuted() ? "🔇" : "🔊";
+        this.soundToggle.textContent = this.soundManager.isMuted() ? '🔇' : '🔊';
     }
 
     setTheme(theme: string) {
-        document.body.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
+        document.body.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
     }
 
     loadTheme() {
-        const savedTheme = localStorage.getItem("theme") || "modern";
+        const savedTheme = localStorage.getItem('theme') || 'modern';
         this.setTheme(savedTheme);
         this.themeSelect.value = savedTheme;
     }
 
     toggleCustomControls() {
-        if (this.difficultySelect.value === "custom") {
-            this.customControls.classList.remove("hidden");
+        if (this.difficultySelect.value === 'custom') {
+            this.customControls.classList.remove('hidden');
         } else {
-            this.customControls.classList.add("hidden");
+            this.customControls.classList.add('hidden');
         }
     }
 
     openLeaderboard() {
         this.updateLeaderboardUI();
-        this.leaderboardModal.classList.remove("hidden");
+        this.leaderboardModal.classList.remove('hidden');
     }
 
     closeLeaderboard() {
-        this.leaderboardModal.classList.add("hidden");
+        this.leaderboardModal.classList.add('hidden');
     }
 
     getScores(): Record<string, number | null> {
-        const scores = localStorage.getItem("minesweeper_scores");
+        const scores = localStorage.getItem('minesweeper_scores');
         return scores ? JSON.parse(scores) : { beginner: null, intermediate: null, expert: null };
     }
 
@@ -126,7 +126,7 @@ class MinesweeperUI {
 
         if (currentBest === null || time < currentBest) {
             scores[difficulty] = time;
-            localStorage.setItem("minesweeper_scores", JSON.stringify(scores));
+            localStorage.setItem('minesweeper_scores', JSON.stringify(scores));
             alert(`🏆 Nouveau record pour ${difficulty} : ${time} secondes !`);
         }
     }
@@ -134,31 +134,39 @@ class MinesweeperUI {
     updateLeaderboardUI() {
         const scores = this.getScores();
         const difficulties = {
-            beginner: "Débutant",
-            intermediate: "Intermédiaire",
-            expert: "Expert"
+            beginner: 'Débutant',
+            intermediate: 'Intermédiaire',
+            expert: 'Expert',
         };
 
-        this.leaderboardList.innerHTML = Object.entries(difficulties).map(([key, label]) => {
-            const time = scores[key];
-            return `
+        this.leaderboardList.innerHTML = Object.entries(difficulties)
+            .map(([key, label]) => {
+                const time = scores[key];
+                return `
                 <div class="score-row">
                     <span>${label}</span>
                     <span>${time !== null ? time + 's' : '-'}</span>
                 </div>
             `;
-        }).join("");
+            })
+            .join('');
     }
 
     restart() {
         const difficulty = this.difficultySelect.value;
-        let rows = 9, cols = 9, mines = 10;
+        let rows = 9,
+            cols = 9,
+            mines = 10;
 
-        if (difficulty === "intermediate") {
-            rows = 16; cols = 16; mines = 40;
-        } else if (difficulty === "expert") {
-            rows = 16; cols = 30; mines = 99;
-        } else if (difficulty === "custom") {
+        if (difficulty === 'intermediate') {
+            rows = 16;
+            cols = 16;
+            mines = 40;
+        } else if (difficulty === 'expert') {
+            rows = 16;
+            cols = 30;
+            mines = 99;
+        } else if (difficulty === 'custom') {
             rows = parseInt(this.customRowsInput.value) || 9;
             cols = parseInt(this.customColsInput.value) || 9;
             mines = parseInt(this.customMinesInput.value) || 10;
@@ -175,29 +183,27 @@ class MinesweeperUI {
         }
 
         this.game = new MinesweeperGame(rows, cols, mines);
-        this.restartBtn.style.display = "none";
+        this.restartBtn.style.display = 'none';
         this.initUI();
         this.updateTimer();
     }
-
-
 
     // ... (existing methods)
 
     initUI() {
         this.updateMineCount();
-        this.boardEl.innerHTML = "";
+        this.boardEl.innerHTML = '';
         this.boardEl.style.gridTemplateColumns = `repeat(${this.game.cols}, 30px)`;
         this.cells = [];
 
         for (let r = 0; r < this.game.rows; r++) {
             const rowCells: HTMLElement[] = [];
             for (let c = 0; c < this.game.cols; c++) {
-                const el = document.createElement("div");
-                el.className = "cell";
-                el.setAttribute("role", "button");
-                el.setAttribute("tabindex", "0");
-                el.setAttribute("aria-label", `Cellule ${r}, ${c}`);
+                const el = document.createElement('div');
+                el.className = 'cell';
+                el.setAttribute('role', 'button');
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('aria-label', `Cellule ${r}, ${c}`);
 
                 // Mouse events
                 el.onclick = (e) => {
@@ -206,7 +212,7 @@ class MinesweeperUI {
                     this.onLeftClick(r, c);
                 };
                 el.onkeydown = (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
+                    if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         this.onLeftClick(r, c);
                     }
@@ -222,7 +228,7 @@ class MinesweeperUI {
 
                 // Touch events for Long Press
                 el.ontouchstart = (e) => this.handleTouchStart(e, r, c);
-                el.ontouchend = (e) => this.handleTouchEnd(e, r, c);
+                el.ontouchend = (e) => this.handleTouchEnd(e);
                 el.ontouchmove = () => this.handleTouchMove();
 
                 this.boardEl.appendChild(el);
@@ -242,7 +248,7 @@ class MinesweeperUI {
         }, 500);
     }
 
-    handleTouchEnd(e: TouchEvent, r: number, c: number) {
+    handleTouchEnd(e: TouchEvent) {
         if (this.longPressTimer) {
             clearTimeout(this.longPressTimer);
             this.longPressTimer = null;
@@ -283,15 +289,15 @@ class MinesweeperUI {
         // Handle Game Over (Win or Loss)
         if (this.game.gameOver) {
             this.revealAll();
-            this.restartBtn.style.display = "block";
+            this.restartBtn.style.display = 'block';
             if (result.hitMine) {
                 this.soundManager.playExplosion();
-                setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
+                setTimeout(() => alert('💥 Boom ! Vous avez perdu.'), 50);
             } else if (this.game.won) {
                 this.soundManager.playWin();
                 const time = this.game.getElapsedTime();
                 this.saveScore(this.difficultySelect.value, time);
-                setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
+                setTimeout(() => alert('🎉 Bravo ! Vous avez gagné !'), 50);
             }
         }
     }
@@ -317,15 +323,15 @@ class MinesweeperUI {
 
         if (this.game.gameOver) {
             this.revealAll();
-            this.restartBtn.style.display = "block";
+            this.restartBtn.style.display = 'block';
             if (result.hitMine) {
                 this.soundManager.playExplosion();
-                setTimeout(() => alert("💥 Boom ! Vous avez perdu."), 50);
+                setTimeout(() => alert('💥 Boom ! Vous avez perdu.'), 50);
             } else if (this.game.won) {
                 this.soundManager.playWin();
                 const time = this.game.getElapsedTime();
                 this.saveScore(this.difficultySelect.value, time);
-                setTimeout(() => alert("🎉 Bravo ! Vous avez gagné !"), 50);
+                setTimeout(() => alert('🎉 Bravo ! Vous avez gagné !'), 50);
             }
         }
     }
@@ -344,22 +350,22 @@ class MinesweeperUI {
         const el = this.cells[r][c];
 
         if (cellData.revealed) {
-            el.classList.add("revealed");
+            el.classList.add('revealed');
             if (cellData.mine) {
-                el.textContent = "💣";
-                el.classList.add("mine");
+                el.textContent = '💣';
+                el.classList.add('mine');
             } else if (cellData.adjacent > 0) {
                 el.textContent = String(cellData.adjacent);
                 el.classList.add(`num${cellData.adjacent}`);
             } else {
-                el.textContent = "";
+                el.textContent = '';
             }
         } else if (cellData.flagged) {
-            el.classList.toggle("flag", true);
-            el.textContent = "🚩";
+            el.classList.toggle('flag', true);
+            el.textContent = '🚩';
         } else {
-            el.classList.remove("flag");
-            el.textContent = "";
+            el.classList.remove('flag');
+            el.textContent = '';
         }
     }
 
@@ -369,10 +375,10 @@ class MinesweeperUI {
                 const cellData = this.game.grid[r][c];
                 if (cellData.mine) {
                     const el = this.cells[r][c];
-                    el.textContent = "💣";
-                    el.classList.add("mine");
+                    el.textContent = '💣';
+                    el.classList.add('mine');
                     if (!cellData.revealed) {
-                        el.classList.add("revealed");
+                        el.classList.add('revealed');
                     }
                 }
             }

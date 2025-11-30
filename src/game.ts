@@ -40,7 +40,7 @@ export class MinesweeperGame {
                 mine: false,
                 revealed: false,
                 flagged: false,
-                adjacent: 0
+                adjacent: 0,
             }))
         );
     }
@@ -63,9 +63,14 @@ export class MinesweeperGame {
 
     private computeAdjacencies() {
         const dirs = [
-            [-1, -1], [-1, 0], [-1, 1],
-            [0, -1], [0, 1],
-            [1, -1], [1, 0], [1, 1],
+            [-1, -1],
+            [-1, 0],
+            [-1, 1],
+            [0, -1],
+            [0, 1],
+            [1, -1],
+            [1, 0],
+            [1, 1],
         ];
 
         for (let r = 0; r < this.rows; r++) {
@@ -74,7 +79,8 @@ export class MinesweeperGame {
 
                 let count = 0;
                 for (const [dr, dc] of dirs) {
-                    const nr = r + dr, nc = c + dc;
+                    const nr = r + dr,
+                        nc = c + dc;
                     if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
                         if (this.grid[nr][nc].mine) count++;
                     }
@@ -84,7 +90,7 @@ export class MinesweeperGame {
         }
     }
 
-    reveal(r: number, c: number): { hitMine: boolean; changes: { r: number, c: number }[] } {
+    reveal(r: number, c: number): { hitMine: boolean; changes: { r: number; c: number }[] } {
         if (this.gameOver || this.grid[r][c].flagged || this.grid[r][c].revealed) {
             return { hitMine: false, changes: [] };
         }
@@ -121,22 +127,28 @@ export class MinesweeperGame {
         return { hitMine: false, changes };
     }
 
-    chord(r: number, c: number): { hitMine: boolean; changes: { r: number, c: number }[] } {
+    chord(r: number, c: number): { hitMine: boolean; changes: { r: number; c: number }[] } {
         if (this.gameOver || !this.grid[r][c].revealed) {
             return { hitMine: false, changes: [] };
         }
 
         const cell = this.grid[r][c];
         const dirs = [
-            [-1, -1], [-1, 0], [-1, 1],
-            [0, -1], [0, 1],
-            [1, -1], [1, 0], [1, 1],
+            [-1, -1],
+            [-1, 0],
+            [-1, 1],
+            [0, -1],
+            [0, 1],
+            [1, -1],
+            [1, 0],
+            [1, 1],
         ];
 
         // Count adjacent flags
         let flagCount = 0;
         for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc;
+            const nr = r + dr,
+                nc = c + dc;
             if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
                 if (this.grid[nr][nc].flagged) flagCount++;
             }
@@ -148,10 +160,11 @@ export class MinesweeperGame {
 
         // Reveal neighbors
         let hitMine = false;
-        const changes: { r: number, c: number }[] = [];
+        const changes: { r: number; c: number }[] = [];
 
         for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc;
+            const nr = r + dr,
+                nc = c + dc;
             if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
                 if (!this.grid[nr][nc].flagged && !this.grid[nr][nc].revealed) {
                     const result = this.reveal(nr, nc);
@@ -164,16 +177,22 @@ export class MinesweeperGame {
         return { hitMine, changes };
     }
 
-    private floodFill(r: number, c: number): { r: number, c: number }[] {
-        const changes: { r: number, c: number }[] = [];
+    private floodFill(r: number, c: number): { r: number; c: number }[] {
+        const changes: { r: number; c: number }[] = [];
         const dirs = [
-            [-1, -1], [-1, 0], [-1, 1],
-            [0, -1], [0, 1],
-            [1, -1], [1, 0], [1, 1],
+            [-1, -1],
+            [-1, 0],
+            [-1, 1],
+            [0, -1],
+            [0, 1],
+            [1, -1],
+            [1, 0],
+            [1, 1],
         ];
 
         for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc;
+            const nr = r + dr,
+                nc = c + dc;
             if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
                 const neighbor = this.grid[nr][nc];
                 if (!neighbor.revealed && !neighbor.mine && !neighbor.flagged) {
@@ -224,7 +243,7 @@ export class MinesweeperGame {
         }
     }
 
-    getHint(): { r: number, c: number, action: 'reveal' | 'flag' } | null {
+    getHint(): { r: number; c: number; action: 'reveal' | 'flag' } | null {
         if (this.gameOver) return null;
 
         for (let r = 0; r < this.rows; r++) {
@@ -233,16 +252,22 @@ export class MinesweeperGame {
                 if (!cell.revealed || cell.adjacent === 0) continue;
 
                 const dirs = [
-                    [-1, -1], [-1, 0], [-1, 1],
-                    [0, -1], [0, 1],
-                    [1, -1], [1, 0], [1, 1],
+                    [-1, -1],
+                    [-1, 0],
+                    [-1, 1],
+                    [0, -1],
+                    [0, 1],
+                    [1, -1],
+                    [1, 0],
+                    [1, 1],
                 ];
 
-                let unrevealed: { r: number, c: number }[] = [];
+                const unrevealed: { r: number; c: number }[] = [];
                 let flagged = 0;
 
                 for (const [dr, dc] of dirs) {
-                    const nr = r + dr, nc = c + dc;
+                    const nr = r + dr,
+                        nc = c + dc;
                     if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
                         const neighbor = this.grid[nr][nc];
                         if (neighbor.flagged) {

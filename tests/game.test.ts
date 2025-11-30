@@ -1,13 +1,13 @@
-import { MinesweeperGame } from "../src/game";
+import { MinesweeperGame } from '../src/game';
 
-describe("MinesweeperGame", () => {
+describe('MinesweeperGame', () => {
     let game: MinesweeperGame;
 
     beforeEach(() => {
         game = new MinesweeperGame(10, 10, 10);
     });
 
-    test("should initialize with correct dimensions and mines", () => {
+    test('should initialize with correct dimensions and mines', () => {
         expect(game.rows).toBe(10);
         expect(game.cols).toBe(10);
         expect(game.mines).toBe(10);
@@ -24,8 +24,9 @@ describe("MinesweeperGame", () => {
         expect(mineCount).toBe(0);
     });
 
-    test("should reveal a cell", () => {
-        const r = 0, c = 0;
+    test('should reveal a cell', () => {
+        const r = 0,
+            c = 0;
         const result = game.reveal(r, c);
 
         expect(result.hitMine).toBe(false);
@@ -42,15 +43,19 @@ describe("MinesweeperGame", () => {
         expect(mineCount).toBe(10);
     });
 
-    test("should lose game when revealing a mine", () => {
+    test('should lose game when revealing a mine', () => {
         // First reveal to place mines (safe)
         game.reveal(0, 0);
 
         // Find a mine cell
-        let r = 0, c = 0;
+        let r = 0,
+            c = 0;
         while (!game.grid[r][c].mine) {
             c++;
-            if (c >= 10) { c = 0; r++; }
+            if (c >= 10) {
+                c = 0;
+                r++;
+            }
         }
 
         const result = game.reveal(r, c);
@@ -58,8 +63,9 @@ describe("MinesweeperGame", () => {
         expect(game.gameOver).toBe(true);
     });
 
-    test("should toggle flag", () => {
-        const r = 0, c = 0;
+    test('should toggle flag', () => {
+        const r = 0,
+            c = 0;
         game.toggleFlag(r, c);
         expect(game.grid[r][c].flagged).toBe(true);
         expect(game.flagCount).toBe(1);
@@ -71,8 +77,9 @@ describe("MinesweeperGame", () => {
         expect(game.getRemainingMines()).toBe(10);
     });
 
-    test("should not reveal flagged cell", () => {
-        const r = 0, c = 0;
+    test('should not reveal flagged cell', () => {
+        const r = 0,
+            c = 0;
         game.toggleFlag(r, c);
         const result = game.reveal(r, c);
 
@@ -80,7 +87,7 @@ describe("MinesweeperGame", () => {
         expect(game.grid[r][c].revealed).toBe(false);
     });
 
-    test("should start timer on first reveal", () => {
+    test('should start timer on first reveal', () => {
         jest.useFakeTimers();
         const now = Date.now();
         jest.setSystemTime(now);
@@ -95,7 +102,7 @@ describe("MinesweeperGame", () => {
         jest.useRealTimers();
     });
 
-    test("should stop timer on game over", () => {
+    test('should stop timer on game over', () => {
         jest.useFakeTimers();
         const now = Date.now();
         jest.setSystemTime(now);
@@ -104,10 +111,14 @@ describe("MinesweeperGame", () => {
         game.reveal(0, 0);
 
         // Reveal a mine (need to find one now that they are placed)
-        let r = 0, c = 0;
+        let r = 0,
+            c = 0;
         while (!game.grid[r][c].mine) {
             c++;
-            if (c >= 10) { c = 0; r++; }
+            if (c >= 10) {
+                c = 0;
+                r++;
+            }
         }
 
         game.reveal(r, c);
@@ -119,7 +130,7 @@ describe("MinesweeperGame", () => {
         jest.useRealTimers();
     });
 
-    test("first click should never be a mine", () => {
+    test('first click should never be a mine', () => {
         // Run multiple times to ensure probability
         for (let i = 0; i < 20; i++) {
             const g = new MinesweeperGame(10, 10, 50); // High density
@@ -131,7 +142,7 @@ describe("MinesweeperGame", () => {
         }
     });
 
-    test("should win game when all safe cells are revealed", () => {
+    test('should win game when all safe cells are revealed', () => {
         // Reveal all non-mine cells
         for (let r = 0; r < 10; r++) {
             for (let c = 0; c < 10; c++) {
@@ -145,7 +156,7 @@ describe("MinesweeperGame", () => {
         expect(game.won).toBe(true);
     });
 
-    test("should chord successfully", () => {
+    test('should chord successfully', () => {
         // Setup:
         // M 1
         // 1 1
@@ -160,11 +171,13 @@ describe("MinesweeperGame", () => {
         game.reveal(0, 0);
 
         // Find a revealed cell with adjacent mines > 0
-        let r = -1, c = -1;
+        let r = -1,
+            c = -1;
         for (let i = 0; i < 10; i++) {
             for (let j = 0; j < 10; j++) {
                 if (game.grid[i][j].revealed && game.grid[i][j].adjacent > 0) {
-                    r = i; c = j;
+                    r = i;
+                    c = j;
                     break;
                 }
             }
@@ -178,7 +191,8 @@ describe("MinesweeperGame", () => {
         for (let dr = -1; dr <= 1; dr++) {
             for (let dc = -1; dc <= 1; dc++) {
                 if (dr === 0 && dc === 0) continue;
-                const nr = r + dr, nc = c + dc;
+                const nr = r + dr,
+                    nc = c + dc;
                 if (nr >= 0 && nr < 10 && nc >= 0 && nc < 10) {
                     neighbors.push({ r: nr, c: nc });
                 }
@@ -193,7 +207,7 @@ describe("MinesweeperGame", () => {
         }
 
         // Chord
-        const result = game.chord(r, c);
+        game.chord(r, c);
 
         // Verify adjacent safe cells are revealed
         for (const n of neighbors) {
@@ -203,15 +217,17 @@ describe("MinesweeperGame", () => {
         }
     });
 
-    test("should not chord if flags are insufficient", () => {
+    test('should not chord if flags are insufficient', () => {
         game.reveal(0, 0);
 
         // Find a revealed cell with adjacent mines > 0
-        let r = -1, c = -1;
+        let r = -1,
+            c = -1;
         for (let i = 0; i < 10; i++) {
             for (let j = 0; j < 10; j++) {
                 if (game.grid[i][j].revealed && game.grid[i][j].adjacent > 0) {
-                    r = i; c = j;
+                    r = i;
+                    c = j;
                     break;
                 }
             }
@@ -222,7 +238,7 @@ describe("MinesweeperGame", () => {
         const result = game.chord(r, c);
         expect(result.changes.length).toBe(0);
     });
-    test("should provide a hint to reveal a safe cell", () => {
+    test('should provide a hint to reveal a safe cell', () => {
         // Mock grid:
         // F 1 0 (F=Flag, 1=Adjacent, 0=Empty)
         // ? ? ?
@@ -245,7 +261,7 @@ describe("MinesweeperGame", () => {
         expect(hint?.action).toBe('reveal');
     });
 
-    test("should provide a hint to flag a mine", () => {
+    test('should provide a hint to flag a mine', () => {
         // Mock grid:
         // 1 ? (1=Adjacent, ?=Unrevealed)
         // ? ?
@@ -266,7 +282,7 @@ describe("MinesweeperGame", () => {
         expect(hint?.c).toBe(1);
     });
 
-    test("should return null if no obvious hint", () => {
+    test('should return null if no obvious hint', () => {
         // Empty grid, no info
         game.grid[0][0].revealed = true;
         game.grid[0][0].adjacent = 0;
