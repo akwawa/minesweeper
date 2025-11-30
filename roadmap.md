@@ -1,32 +1,47 @@
 # Roadmap - Démineur
 
-Ce fichier liste les améliorations prévues pour le projet Démineur.
+Ce fichier suit l'évolution du projet et liste les idées futures.
 
-## 🛠️ Technique (Priorité)
-- [x] **Architecture** : Séparer la logique du jeu (Game Logic) de l'interface utilisateur (UI) pour faciliter les tests et la maintenance. (v1.1.0)
-- [x] **Bundler (Vite)** : Migrer vers Vite pour un environnement de développement moderne et une gestion efficace des modules ES. (v1.1.0)
-- [x] **Tests Unitaires** : Améliorer la couverture de tests sur la logique pure (sans dépendance au DOM) avec Jest. (v1.1.0)
-- [x] **CI/CD** : Mettre en place des actions GitHub pour lancer les tests automatiquement. (v1.1.0)
-- [x] **Qualité du code** : Activer le mode strict TypeScript et supprimer les hacks CommonJS (`module.exports`) au profit des modules ES standards. (v1.1.0)
+## ✅ Fonctionnalités Terminées
 
-## 🎮 Gameplay
-- [x] **Niveaux de difficulté** : Ajouter un sélecteur pour Débutant (9x9), Intermédiaire (16x16), Expert (30x16). (v1.1.0)
-- [x] **Compteur de mines** : Afficher le nombre de mines restantes (Mines totales - Drapeaux posés). (v1.1.0)
-- [x] **Chronomètre** : Ajouter un timer pour suivre le temps de jeu. (v1.1.0)
-- [x] **Protection au premier clic** : Garantir que le premier clic n'est jamais une mine. (v1.1.0)
-- [x] **Double clic (Chording)** : Révéler les cases adjacentes si le bon nombre de drapeaux est posé autour d'un chiffre. (v1.1.0)
+### v1.2.0 - Feature Pack (Actuel)
+- [x] **Tableau des Scores (Leaderboard)** : Sauvegarder les meilleurs temps localement.
+- [x] **Difficulté Personnalisée** : Grilles sur mesure (taille/mines).
+- [x] **Effets Sonores** : Audio synthétique (Web Audio API) pour l'immersion.
+- [x] **Support Mobile Avancé** : Long Press pour les drapeaux, Haptics.
+- [x] **PWA** : Installation sur mobile/desktop, mode hors-ligne.
+- [x] **Thèmes** : Sélecteur de thèmes (Moderne, Rétro, Pastel, Cyberpunk).
+- [x] **Solveur / Indices** : Aide logique pour les situations bloquantes.
 
-## 🎨 Interface (UI/UX)
-- [x] **Design moderne** : Améliorer le style CSS (couleurs, ombres, police). (v1.1.0)
-- [x] **Animations** : Ajouter des transitions pour la révélation des cases et la fin de partie. (v1.1.0)
-- [x] **Responsive Design** : Adapter l'affichage pour les mobiles. (v1.1.0)
-- [x] **Mode Sombre** : Ajouter un thème sombre. (v1.1.0)
+### v1.1.0 - Modernisation & Refactor
+- [x] **Architecture** : Séparation Logique/UI.
+- [x] **Tech Stack** : Migration vers Vite + TypeScript Strict.
+- [x] **Tests** : Couverture Jest sur la logique.
+- [x] **Gameplay** : Timer, Compteur, Protection 1er clic, Chording.
+- [x] **UI** : Design moderne, Dark Mode, Responsive.
 
-## 🚀 Futures Améliorations
-- [x] **Tableau des Scores (Leaderboard)** : Sauvegarder les meilleurs temps pour chaque difficulté (localStorage). (v1.2.0)
-- [x] **Difficulté Personnalisée** : Permettre au joueur de choisir ses propres dimensions et nombre de mines. (v1.2.0)
-- [x] **Effets Sonores** : Ajouter des bruitages (clic, drapeau, explosion, victoire). (v1.2.0)
-- [x] **Support Mobile Avancé** : Ajouter le "Long Press" pour poser des drapeaux et le Zoom/Pan pour les grandes grilles. (v1.2.0)
-- [x] **PWA (Progressive Web App)** : Rendre le jeu installable sur téléphone et PC. (v1.2.0)
-- [ ] **Thèmes Variés** : Proposer d'autres palettes de couleurs (Rétro Windows 95, Pastel, Cyberpunk...).
-- [x] **Indices / Solveur** : Un bouton pour aider le joueur s'il est bloqué. (v1.2.0)
+---
+
+## 🚀 Idées & Améliorations Futures
+
+### 🎮 Gameplay & Mécaniques
+- [ ] **Mode "Sans Devinette"** : Générer des grilles garanties résolubles sans hasard.
+- [ ] **Mode Campagne** : Une série de niveaux avec difficulté croissante.
+- [ ] **Grille Hexagonale** : Une variante classique avec 6 voisins au lieu de 8.
+- [ ] **Challenge Quotidien** : Une grille unique par jour (seed basée sur la date) pour que tout le monde joue la même.
+
+### 🎨 Interface & Expérience (UX)
+- [ ] **Statistiques Avancées** : Graphiques de progression, taux de victoire, temps moyen.
+- [ ] **Accessibilité (A11y)** : Navigation complète au clavier, support lecteurs d'écran.
+- [ ] **Replay** : Enregistrer et revoir sa partie (utile pour analyser ses erreurs).
+- [ ] **Zoom Desktop** : Contrôles de zoom/pan aussi sur PC (pour les écrans 4K ou très grandes grilles).
+
+### 🌍 Social & Online (Nécessite Backend)
+- [ ] **Leaderboard Global** : Comparer ses scores avec le monde entier.
+- [ ] **Multijoueur Versus** : Course contre la montre sur la même grille.
+- [ ] **Partage de Score** : Générer une image ou un lien pour partager sa victoire.
+
+### 🛠️ Technique
+- [ ] **Tests E2E** : Tests complets avec Playwright pour valider l'interface.
+- [ ] **Optimisation Solver** : Utiliser WebAssembly (Rust) pour le solveur sur des grilles géantes (100x100+).
+- [ ] **Internationalisation (i18n)** : Traduire le jeu (Anglais, Espagnol, etc.).
