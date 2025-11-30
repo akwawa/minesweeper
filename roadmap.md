@@ -42,6 +42,7 @@ Ce fichier suit l'évolution du projet et liste les idées futures.
 - [ ] **Partage de Score** : Générer une image ou un lien pour partager sa victoire.
 
 ### 🛠️ Technique
+- [ ] **Refonte CI/CD** : Intégration SonarQube/SonarCloud, Pipeline complet (Lint, Test, Build).
 - [ ] **Tests E2E** : Tests complets avec Playwright pour valider l'interface.
 - [ ] **Optimisation Solver** : Utiliser WebAssembly (Rust) pour le solveur sur des grilles géantes (100x100+).
 - [ ] **Internationalisation (i18n)** : Traduire le jeu (Anglais, Espagnol, etc.).

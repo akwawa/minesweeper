@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint src tests",
     "lint:fix": "eslint src tests --fix",
-    "format": "prettier --write \"src/**/*.{ts,js,css,html}\" \"tests/**/*.{ts,js}\""
+    "format": "prettier --write \"src/**/*.{ts,js,css,html}\" \"tests/**/*.{ts,js}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,js,css,html}\" \"tests/**/*.{ts,js}\""
   },
   "jest": {
     "preset": "ts-jest",

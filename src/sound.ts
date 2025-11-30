@@ -9,9 +9,10 @@ export class SoundManager {
     private getContext(): AudioContext | null {
         if (!this.audioCtx) {
             try {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 this.audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-            } catch (e) {
-                console.error("Web Audio API not supported");
+            } catch {
+                console.error('Web Audio API not supported');
             }
         }
         return this.audioCtx;
@@ -19,7 +20,7 @@ export class SoundManager {
 
     toggleMute() {
         this.muted = !this.muted;
-        localStorage.setItem("minesweeper_muted", String(this.muted));
+        localStorage.setItem('minesweeper_muted', String(this.muted));
         return this.muted;
     }
 
@@ -28,7 +29,7 @@ export class SoundManager {
     }
 
     private loadPreference() {
-        this.muted = localStorage.getItem("minesweeper_muted") === "true";
+        this.muted = localStorage.getItem('minesweeper_muted') === 'true';
     }
 
     playClick() {
@@ -39,7 +40,7 @@ export class SoundManager {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = "sine";
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(800, ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.1);
 
@@ -61,7 +62,7 @@ export class SoundManager {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = "triangle";
+        osc.type = 'triangle';
         osc.frequency.setValueAtTime(300, ctx.currentTime);
         osc.frequency.linearRampToValueAtTime(100, ctx.currentTime + 0.1);
 
@@ -83,7 +84,7 @@ export class SoundManager {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = "sawtooth";
+        osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(100, ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(10, ctx.currentTime + 0.5);
 
@@ -102,14 +103,14 @@ export class SoundManager {
         const ctx = this.getContext();
         if (!ctx) return;
 
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C Major Arpeggio
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C Major Arpeggio
         const now = ctx.currentTime;
 
         notes.forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
 
-            osc.type = "sine";
+            osc.type = 'sine';
             osc.frequency.value = freq;
 
             gain.gain.setValueAtTime(0.1, now + i * 0.1);
