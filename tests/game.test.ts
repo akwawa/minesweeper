@@ -222,4 +222,56 @@ describe("MinesweeperGame", () => {
         const result = game.chord(r, c);
         expect(result.changes.length).toBe(0);
     });
+    test("should provide a hint to reveal a safe cell", () => {
+        // Mock grid:
+        // F 1 0 (F=Flag, 1=Adjacent, 0=Empty)
+        // ? ? ?
+        game.grid[0][0].mine = true;
+        game.grid[0][0].flagged = true;
+        game.grid[0][1].mine = false;
+        game.grid[0][1].adjacent = 1;
+        game.grid[0][1].revealed = true;
+        game.grid[0][2].mine = false;
+        game.grid[0][2].adjacent = 0;
+        game.grid[0][2].revealed = false;
+
+        // Neighbor of (0,1) at (1,1) is safe because (0,0) is the only mine
+        game.grid[1][0].mine = false;
+        game.grid[1][1].mine = false;
+        game.grid[1][2].mine = false;
+
+        const hint = game.getHint();
+        expect(hint).not.toBeNull();
+        expect(hint?.action).toBe('reveal');
+    });
+
+    test("should provide a hint to flag a mine", () => {
+        // Mock grid:
+        // 1 ? (1=Adjacent, ?=Unrevealed)
+        // ? ?
+        game.grid[0][0].mine = false;
+        game.grid[0][0].adjacent = 1;
+        game.grid[0][0].revealed = true;
+
+        // Only one unrevealed neighbor (0,1), so it must be a mine
+        game.grid[0][1].mine = true;
+        game.grid[0][1].revealed = false;
+        game.grid[1][0].revealed = true; // revealed safe
+        game.grid[1][1].revealed = true; // revealed safe
+
+        const hint = game.getHint();
+        expect(hint).not.toBeNull();
+        expect(hint?.action).toBe('flag');
+        expect(hint?.r).toBe(0);
+        expect(hint?.c).toBe(1);
+    });
+
+    test("should return null if no obvious hint", () => {
+        // Empty grid, no info
+        game.grid[0][0].revealed = true;
+        game.grid[0][0].adjacent = 0;
+
+        const hint = game.getHint();
+        expect(hint).toBeNull();
+    });
 });

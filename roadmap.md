@@ -27,6 +27,6 @@ Ce fichier liste les améliorations prévues pour le projet Démineur.
 - [x] **Difficulté Personnalisée** : Permettre au joueur de choisir ses propres dimensions et nombre de mines. (v1.2.0)
 - [x] **Effets Sonores** : Ajouter des bruitages (clic, drapeau, explosion, victoire). (v1.2.0)
 - [x] **Support Mobile Avancé** : Ajouter le "Long Press" pour poser des drapeaux et le Zoom/Pan pour les grandes grilles. (v1.2.0)
-- [ ] **PWA (Progressive Web App)** : Rendre le jeu installable sur téléphone et PC.
+- [x] **PWA (Progressive Web App)** : Rendre le jeu installable sur téléphone et PC. (v1.2.0)
 - [ ] **Thèmes Variés** : Proposer d'autres palettes de couleurs (Rétro Windows 95, Pastel, Cyberpunk...).
 - [ ] **Indices / Solveur** : Un bouton pour aider le joueur s'il est bloqué.

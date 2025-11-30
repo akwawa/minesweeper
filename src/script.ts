@@ -13,7 +13,8 @@ class MinesweeperUI {
     timerEl = document.getElementById("timer")!;
     themeToggle = document.getElementById("theme-toggle")!;
     soundToggle = document.getElementById("sound-toggle")!;
-
+    hintBtn = document.getElementById("hint-btn")!;
+    
     // Leaderboard elements
     leaderboardBtn = document.getElementById("leaderboard-btn")!;
     leaderboardModal = document.getElementById("leaderboard-modal")!;
@@ -38,7 +39,8 @@ class MinesweeperUI {
         this.restartBtn.onclick = () => this.restart();
         this.themeToggle.onclick = () => this.toggleTheme();
         this.soundToggle.onclick = () => this.toggleSound();
-
+        this.hintBtn.onclick = () => this.showHint();
+        
         // Leaderboard listeners
         this.leaderboardBtn.onclick = () => this.openLeaderboard();
         this.closeModalBtn.onclick = () => this.closeLeaderboard();
@@ -54,6 +56,26 @@ class MinesweeperUI {
 
         // Start UI timer loop
         setInterval(() => this.updateTimer(), 1000);
+    }
+
+    showHint() {
+        const hint = this.game.getHint();
+        if (hint) {
+            const el = this.cells[hint.r][hint.c];
+            const className = hint.action === 'reveal' ? 'hint-reveal' : 'hint-flag';
+            
+            // Reset animation
+            el.classList.remove('hint-reveal', 'hint-flag');
+            void el.offsetWidth; // Trigger reflow
+            el.classList.add(className);
+
+            // Remove class after animation
+            setTimeout(() => {
+                el.classList.remove(className);
+            }, 1500);
+        } else {
+            alert("Pas d'indice évident trouvé. Il va falloir deviner ! 🎲");
+        }
     }
 
     toggleSound() {

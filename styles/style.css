@@ -68,7 +68,8 @@ header h1 {
 
 #theme-toggle,
 #leaderboard-btn,
-#sound-toggle {
+#sound-toggle,
+#hint-btn {
   background: none;
   border: none;
   font-size: 1.5rem;
@@ -80,7 +81,8 @@ header h1 {
 
 #theme-toggle:hover,
 #leaderboard-btn:hover,
-#sound-toggle:hover {
+#sound-toggle:hover,
+#hint-btn:hover {
   background-color: rgba(128, 128, 128, 0.2);
 }
 
@@ -401,4 +403,22 @@ header h1 {
 
 .cell.mine {
   animation: shake 0.4s ease-in-out;
+}
+
+@keyframes hint-green {
+  0%, 100% { background-color: var(--cell-bg); }
+  50% { background-color: #4ade80; }
+}
+
+@keyframes hint-yellow {
+  0%, 100% { background-color: var(--cell-bg); }
+  50% { background-color: #facc15; }
+}
+
+.hint-reveal {
+  animation: hint-green 0.5s ease-in-out 3;
+}
+
+.hint-flag {
+  animation: hint-yellow 0.5s ease-in-out 3;
 }

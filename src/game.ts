@@ -215,12 +215,57 @@ export class MinesweeperGame {
         return Math.floor((end - this.startTime) / 1000);
     }
 
-    private checkWin() {
+    checkWin() {
         const totalToReveal = this.rows * this.cols - this.mines;
         if (this.revealedCount === totalToReveal) {
             this.gameOver = true;
             this.won = true;
             this.endTime = Date.now();
         }
+    }
+
+    getHint(): { r: number, c: number, action: 'reveal' | 'flag' } | null {
+        if (this.gameOver) return null;
+
+        for (let r = 0; r < this.rows; r++) {
+            for (let c = 0; c < this.cols; c++) {
+                const cell = this.grid[r][c];
+                if (!cell.revealed || cell.adjacent === 0) continue;
+
+                const dirs = [
+                    [-1, -1], [-1, 0], [-1, 1],
+                    [0, -1], [0, 1],
+                    [1, -1], [1, 0], [1, 1],
+                ];
+
+                let unrevealed: { r: number, c: number }[] = [];
+                let flagged = 0;
+
+                for (const [dr, dc] of dirs) {
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < this.rows && nc >= 0 && nc < this.cols) {
+                        const neighbor = this.grid[nr][nc];
+                        if (neighbor.flagged) {
+                            flagged++;
+                        } else if (!neighbor.revealed) {
+                            unrevealed.push({ r: nr, c: nc });
+                        }
+                    }
+                }
+
+                if (unrevealed.length === 0) continue;
+
+                // Rule 1: All mines found, rest are safe
+                if (flagged === cell.adjacent) {
+                    return { r: unrevealed[0].r, c: unrevealed[0].c, action: 'reveal' };
+                }
+
+                // Rule 2: Remaining unrevealed must be mines
+                if (flagged + unrevealed.length === cell.adjacent) {
+                    return { r: unrevealed[0].r, c: unrevealed[0].c, action: 'flag' };
+                }
+            }
+        }
+        return null;
     }
 }
